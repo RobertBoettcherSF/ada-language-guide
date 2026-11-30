@@ -5,7 +5,7 @@ with Ada.Containers.Vectors;
 procedure Vector_Example is
    -- Define a vector of integers
    package Integer_Vectors is new Ada.Containers.Vectors(
-      Index_Type => Natural,    -- Index type must match the loop variable
+      Index_Type => Positive,   -- first index 1, matching the loops below
       Element_Type => Integer
    );
    use Integer_Vectors;
@@ -27,10 +27,10 @@ begin
    end loop;
 
    -- Delete an element
-   V.Delete(2);  -- Delete the second element (20)
+   V.Delete(3);  -- Delete the third element (20)
 
    -- Print after deletion
-   Put_Line("After deleting element 2:");
+   Put_Line("After deleting element 3:");
    for I in 1 .. Integer(Length(V)) loop
       Put_Line(Integer'Image(Element(V, I)));
    end loop;
